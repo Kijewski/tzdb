@@ -1,5 +1,9 @@
 ## Changes between the versions
 
+### 0.7.3 (2026-12-14)
+
+* Add `normalize_name()` to find the correct casing of a time zone
+
 ### 0.7.2 (2024-09-16)
 
 * Enable full no-std use

@@ -31,7 +31,7 @@
 //! ![Minimum supported Rust version](https://img.shields.io/badge/rustc-1.81+-important?logo=rust&style=flat-square "Minimum Supported Rust Version: 1.81")
 //! [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-informational?logo=apache&style=flat-square)](https://github.com/Kijewski/tzdb/blob/v0.6.1/tzdb_data/LICENSE.md "License: MIT-0")
 //!
-//! Static, `#![no_std]` time zone information for tz-rs
+//! Static, `#![no_std]` time zone information for tz-rs.
 //!
 //! This crate provides all time zones found in the [Time Zone Database](https://www.iana.org/time-zones).
 //!
@@ -52,14 +52,14 @@ mod generated;
 #[doc(inline)]
 pub use crate::generated::{TZ_NAMES, VERSION, VERSION_HASH, time_zone};
 
-/// Find a time zone by name, e.g. `b"Europe/Berlin"` (case-insensitive)
+/// Find a time zone by name, e.g. `b"Europe/Berlin"` (case-insensitive).
 ///
 /// # Example
 ///
 /// ```
 /// assert_eq!(
-///     &tzdb_data::time_zone::europe::BERLIN,
 ///     tzdb_data::find_tz(b"Europe/Berlin").unwrap(),
+///     &tzdb_data::time_zone::europe::BERLIN,
 /// );
 /// ```
 #[inline]
@@ -71,14 +71,14 @@ pub const fn find_tz(s: &[u8]) -> Option<&'static tz::TimeZoneRef<'static>> {
     }
 }
 
-/// Find the raw, unparsed time zone data by name, e.g. `b"Europe/Berlin"` (case-insensitive)
+/// Find the raw, unparsed time zone data by name, e.g. `b"Europe/Berlin"` (case-insensitive).
 ///
 /// # Example
 ///
 /// ```
 /// assert_eq!(
-///     tzdb_data::time_zone::europe::RAW_BERLIN,
 ///     tzdb_data::find_raw(b"Europe/Berlin").unwrap(),
+///     tzdb_data::time_zone::europe::RAW_BERLIN,
 /// );
 /// ```
 #[inline]
@@ -86,6 +86,25 @@ pub const fn find_tz(s: &[u8]) -> Option<&'static tz::TimeZoneRef<'static>> {
 pub const fn find_raw(s: &[u8]) -> Option<&'static [u8]> {
     match generated::by_name::find_key(s) {
         Some(key) => Some(generated::by_name::RAW_TIME_ZONES[key as u16 as usize]),
+        None => None,
+    }
+}
+
+/// Find the "official" casing of a time zone name with a case-insensitive lookup.
+///
+/// # Example
+///
+/// ```
+/// assert_eq!(
+///     tzdb_data::normalize_name(b"antarctica/TROLL").unwrap(),
+///     "Antarctica/Troll",
+/// );
+/// ```
+#[inline]
+#[must_use]
+pub const fn normalize_name(s: &[u8]) -> Option<&'static str> {
+    match generated::by_name::find_key(s) {
+        Some(key) => Some(generated::by_name::NAMES[key as u16 as usize]),
         None => None,
     }
 }
