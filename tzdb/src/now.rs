@@ -19,7 +19,7 @@ mod iana_time_zone {
     enum Impossible {}
 }
 
-/// An error as returned by [`local()`] and similar functions
+/// An error as returned by [`local()`] and similar functions.
 ///
 /// # See also:
 ///
@@ -64,7 +64,7 @@ impl core::error::Error for NowError {
     }
 }
 
-/// Get the current time in the local system time zone
+/// Get the current time in the local system time zone.
 ///
 /// # Errors
 ///
@@ -106,7 +106,7 @@ pub fn local() -> Result<DateTime, NowError> {
     in_named(iana_time_zone::get_timezone().map_err(NowError::TimeZone)?)
 }
 
-/// Get the current time in the local system time zone with a fallback time zone
+/// Get the current time in the local system time zone with a fallback time zone.
 ///
 /// # Errors
 ///
@@ -141,7 +141,7 @@ pub fn local_or(default: TimeZoneRef<'_>) -> Result<DateTime, NowError> {
     in_tz(tz)
 }
 
-/// Get the current time a given time zone
+/// Get the current time a given time zone.
 ///
 /// # Errors
 ///
@@ -176,7 +176,7 @@ pub fn in_tz(time_zone_ref: TimeZoneRef<'_>) -> Result<DateTime, NowError> {
     DateTime::from_timespec(secs, nanos, time_zone_ref).map_err(NowError::ProjectDateTime)
 }
 
-/// Get the current time in a given time zone, by name
+/// Get the current time in a given time zone, by name.
 ///
 /// # Errors
 ///
@@ -215,7 +215,7 @@ pub fn in_named(tz: impl AsRef<[u8]>) -> Result<DateTime, NowError> {
     in_tz(crate::tz_by_name(tz).ok_or(NowError::UnknownTimezone)?)
 }
 
-/// Get the current time in a given time zone, by name, or default to some static time zone
+/// Get the current time in a given time zone, by name, or default to some static time zone.
 ///
 /// # Errors
 ///

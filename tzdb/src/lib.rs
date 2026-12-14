@@ -100,7 +100,7 @@ pub mod now;
 #[doc(no_inline)]
 pub use tzdb_data::{TZ_NAMES, VERSION, VERSION_HASH, time_zone};
 
-/// Find a time zone by name, e.g. `"Europe/Berlin"` (case-insensitive)
+/// Find a time zone by name, e.g. `"Europe/Berlin"` (case-insensitive).
 ///
 /// # Example
 ///
@@ -115,7 +115,7 @@ pub fn tz_by_name<S: AsRef<[u8]>>(s: S) -> Option<tz::TimeZoneRef<'static>> {
     Some(*tzdb_data::find_tz(s.as_ref())?)
 }
 
-/// Find the raw, unparsed time zone data by name, e.g. `"Europe/Berlin"` (case-insensitive)
+/// Find the raw, unparsed time zone data by name, e.g. `"Europe/Berlin"` (case-insensitive).
 ///
 /// # Example
 ///
@@ -130,7 +130,23 @@ pub fn raw_tz_by_name<S: AsRef<[u8]>>(s: S) -> Option<&'static [u8]> {
     tzdb_data::find_raw(s.as_ref())
 }
 
-/// Find the time zone of the current system
+/// Find the "official" casing of a time zone name with a case-insensitive lookup.
+///
+/// # Example
+///
+/// ```
+/// assert_eq!(
+///     tzdb::normalize_name("antarctica/TROLL").unwrap(),
+///     "Antarctica/Troll",
+/// );
+/// ```
+#[inline]
+#[must_use]
+pub fn normalize_name<S: AsRef<[u8]>>(s: S) -> Option<&'static str> {
+    tzdb_data::normalize_name(s.as_ref())
+}
+
+/// Find the time zone of the current system.
 ///
 /// This function uses [`iana_time_zone::get_timezone()`] in the background.
 /// You may want to cache the output to avoid repeated filesystem accesses by `get_timezone()`.

@@ -170,12 +170,12 @@ def convert(stdin, stdout):
     print('];', file=stdout)
     print(file=stdout)
 
-    print(f'const NAMES: [&[u8]; {entry_count + 1}] = [', file=stdout)
-    print(f'    b"",', file=stdout)
+    print(f'pub(crate) const NAMES: [&str; {entry_count + 1}] = [', file=stdout)
+    print(f'    "",', file=stdout)
     for entry in table:
         match entry:
             case (name, canon):
-                print(f'    b"{name}",', file=stdout)
+                print(f'    "{name}",', file=stdout)
     print('];', file=stdout)
     print(file=stdout)
 
@@ -258,7 +258,7 @@ def convert(stdin, stdout):
     print('        Some(key) => key,', file=stdout)
     print('        None => return None,', file=stdout)
     print('    };', file=stdout)
-    print('    if !eq_ignore_ascii_case(s, NAMES[key as u16 as usize]) {', file=stdout)
+    print('    if !eq_ignore_ascii_case(s, NAMES[key as u16 as usize].as_bytes()) {', file=stdout)
     print('        return None;', file=stdout)
     print('    }', file=stdout)
     print(file=stdout)
